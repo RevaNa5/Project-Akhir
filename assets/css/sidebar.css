@@ -1,0 +1,188 @@
+:root {
+    --sidebar-bg: #ffffff;
+    --sidebar-text: #718096;
+    --sidebar-active-bg: #e3f2fd;
+    /* Light Blue */
+    --sidebar-active-text: #6c63ff;
+    /* Purple/Blue Secondary from main theme */
+    --sidebar-hover-bg: #f8fafc;
+    --transition-speed: 0.25s;
+    --sidebar-width: 260px;
+}
+
+/* Base Sidebar Styles */
+.sidebar {
+    width: var(--sidebar-width);
+    background: var(--sidebar-bg);
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    border-right: 1px solid #e2e8f0;
+    padding: 1.5rem;
+    overflow-y: auto;
+    transition: transform var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Helper Class to Toggle */
+.sidebar.collapsed {
+    transform: translateX(-100%);
+}
+
+/* Nav Branding */
+.sidebar-header {
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.brand-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-decoration: none;
+}
+
+.brand-logo i,
+.brand-logo span.icon {
+    color: #ff8a65;
+    /* Primary */
+}
+
+/* Nav Menu */
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    font-family: 'Poppins', sans-serif;
+}
+
+.nav-item i,
+.nav-item .icon {
+    margin-right: 1rem;
+    width: 24px;
+    text-align: center;
+    transition: color 0.2s ease;
+}
+
+/* Hover Effects */
+.nav-item:hover {
+    background: var(--sidebar-hover-bg);
+    color: var(--sidebar-active-text);
+    transform: translateX(4px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.02);
+}
+
+/* Active State */
+.nav-item.active {
+    background: var(--sidebar-active-bg);
+    color: var(--sidebar-active-text);
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(108, 99, 255, 0.1);
+}
+
+.nav-item.active i,
+.nav-item.active .icon {
+    color: var(--sidebar-active-text);
+}
+
+/* Logout Button Special */
+.nav-item.logout {
+    margin-top: 2rem;
+    border-top: 1px solid #edf2f7;
+    border-radius: 0;
+    padding-top: 1.5rem;
+    color: #f44336;
+}
+
+.nav-item.logout:hover {
+    background: #ffebee;
+    color: #d32f2f;
+}
+
+/* Mobile Toggle Button */
+.sidebar-toggle {
+    display: none;
+    /* Hidden on desktop */
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 1000;
+    background: white;
+    border: none;
+    padding: 0.8rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    font-size: 1.2rem;
+}
+
+/* Layout Adjustment for Main Content */
+.main-content {
+    margin-left: var(--sidebar-width);
+    padding: 2rem;
+    transition: margin-left var(--transition-speed) ease;
+    min-height: 100vh;
+}
+
+/* Component Micro-interactions */
+.btn:active,
+.nav-item:active {
+    transform: scale(0.97);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sidebar {
+        transform: translateX(-100%);
+        /* Hidden by default on mobile */
+    }
+
+    .sidebar.open {
+        transform: translateX(0);
+    }
+
+    .main-content {
+        margin-left: 0;
+    }
+
+    .sidebar-toggle {
+        display: block;
+    }
+
+    /* Overlay when sidebar open */
+    .sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.5);
+        z-index: 998;
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.3s;
+    }
+
+    .sidebar-overlay.visible {
+        opacity: 1;
+        visibility: visible;
+    }
+}
